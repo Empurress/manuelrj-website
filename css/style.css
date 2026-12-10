@@ -1,0 +1,207 @@
+/*
+  Kamuning Bakery Cafe - Color Palette
+  Pugon Brown   #6B3E26  headings, header, footer
+  Crust Brown   #3E2214  menu board background
+  Flour Cream   #FBF4E8  page background
+  Ember Orange  #D9822B  buttons and accents
+  Ube Purple    #6A4C93  small highlights and tags
+  Charcoal      #2B2118  body text
+  Paper         #FFFDF8  order slip
+  Crumb Line    #E2D2B8  dividers and borders
+*/
+
+:root {
+  --brown: #6B3E26;
+  --crust: #3E2214;
+  --cream: #FBF4E8;
+  --ember: #D9822B;
+  --ube: #6A4C93;
+  --char: #2B2118;
+  --paper: #FFFDF8;
+  --line: #E2D2B8;
+  --error: #A32A1B;
+  --header-h: 84px;
+}
+
+* { box-sizing: border-box; }
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: calc(var(--header-h) + 8px);
+}
+
+body {
+  margin: 0;
+  font-family: "Source Sans 3", sans-serif;
+  font-size: 1.08rem;
+  line-height: 1.65;
+  color: var(--char);
+  background-color: var(--cream);
+}
+
+h1, h2, h3 {
+  font-family: "Fraunces", Georgia, serif;
+  color: var(--brown);
+  line-height: 1.15;
+  margin-top: 0;
+}
+
+img { max-width: 100%; height: auto; }
+
+a { color: var(--brown); }
+
+:focus-visible {
+  outline: 3px solid var(--ube);
+  outline-offset: 3px;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px; height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.skip-link {
+  position: absolute;
+  left: 1rem; top: -4rem;
+  padding: 0.6rem 1rem;
+  background: var(--ember);
+  color: var(--char);
+  font-weight: 700;
+  z-index: 100;
+}
+.skip-link:focus { top: 1rem; }
+
+/* ---------- Top bar and menu links ---------- */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background-color: var(--brown);
+  border-bottom: 4px solid var(--ember);
+}
+
+.header-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1.5rem;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0.6rem 2rem;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  text-decoration: none;
+}
+
+.brand img { width: 52px; height: 52px; }
+
+.brand-name {
+  font-family: "Fraunces", Georgia, serif;
+  font-size: 1.45rem;
+  font-weight: 700;
+  color: var(--cream);
+}
+
+.nav-toggle {
+  display: none;
+  padding: 0.5rem 1.1rem;
+  font: inherit;
+  font-weight: 700;
+  color: var(--cream);
+  background: transparent;
+  border: 2px solid var(--cream);
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+.nav-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.nav-list a {
+  display: block;
+  padding: 0.55rem 0.95rem;
+  color: var(--cream);
+  text-decoration: none;
+  font-weight: 600;
+  border-radius: 999px;
+  transition: background-color 0.2s, color 0.2s;
+}
+
+.nav-list a:hover,
+.nav-list a:focus-visible {
+  background-color: var(--ember);
+  color: var(--char);
+}
+
+.nav-list a.active {
+  background-color: var(--cream);
+  color: var(--brown);
+}
+
+/* ---------- Bits used all over the page (buttons, tags) ---------- */
+section { scroll-margin-top: calc(var(--header-h) + 8px); }
+
+.section-head {
+  max-width: 720px;
+  margin-bottom: 2rem;
+}
+.section-head h2 { font-size: 2.4rem; margin-bottom: 0.6rem; }
+.section-head p { margin: 0; }
+
+.btn {
+  display: inline-block;
+  padding: 0.85rem 1.9rem;
+  font: inherit;
+  font-weight: 700;
+  color: var(--char);
+  background-color: var(--ember);
+  border: 0;
+  border-radius: 999px;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.2s, color 0.2s, transform 0.2s;
+}
+.btn:hover,
+.btn:focus-visible {
+  background-color: var(--brown);
+  color: var(--cream);
+  transform: translateY(-2px);
+}
+
+.btn-text {
+  padding: 0.6rem 0.2rem;
+  font: inherit;
+  font-weight: 600;
+  color: var(--brown);
+  background: none;
+  border: 0;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  cursor: pointer;
+}
+
+.tag {
+  display: inline-block;
+  padding: 0 0.6rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  line-height: 1.5;
+  color: #fff;
+  background-color: var(--ube);
+  border-radius: 999px;
+  vertical-align: 1px;
+}
