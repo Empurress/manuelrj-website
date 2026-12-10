@@ -11,7 +11,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
 
-  <link rel="icon" href="images/logo.jpg" type="image/jpeg">
+  <link rel="icon" href="images/logo.jpg" type="image/jpg">
   <link rel="stylesheet" href="css/style.css">
   <!-- All the interactive stuff (menu, order form, open/closed message) lives in this file -->
   <script src="js/main.js" defer></script>
@@ -24,7 +24,7 @@
   <header class="site-header" id="top">
     <div class="header-inner">
       <a class="brand" href="#home">
-        <img src="images/logo.svg" alt="Kamuning Bakery Cafe logo, a loaf of bread with the text Est. 1939" width="52" height="52">
+        <img src="images/logo.jpg" alt="Kamuning Bakery Cafe logo, a loaf of bread with the text Est. 1939" width="52" height="52">
         <span class="brand-name">Kamuning Bakery Cafe</span>
       </a>
 
@@ -58,7 +58,132 @@
         </div>
       </div>
       <figure class="hero-figure">
-        <img class="hero-img" src="images/pugon-bread.jpg" alt="Fresh loaves of pan de suelo baking on the floor of a wood-fired pugon oven" width="800" height="450">
+        <img class="hero-img" src="images/pugon bread.jpg" alt="Fresh loaves of pan de suelo baking on the floor of a wood-fired pugon oven" width="800" height="450">
         <figcaption>Pan de suelo is baked right on the oven floor.</figcaption>
       </figure>
+    </section>
+
+    <!-- Quick facts so people can spot the hours, address and pre-order notice right away -->
+    <section class="quick-facts" aria-label="Quick information">
+      <div class="fact">
+        <h2>Open daily</h2>
+        <!-- TODO: confirm the opening hours with the owner. The open/closed message in main.js uses the same hours -->
+        <p>6:00 AM to 8:00 PM</p>
+        <p class="shop-status" id="shop-status"></p>
+      </div>
+      <div class="fact">
+        <h2>Find us at</h2>
+        <p>43 Judge Jimenez St. corner K-1st St., Kamuning, Quezon City</p>
+      </div>
+      <div class="fact">
+        <h2>Pre-orders</h2>
+        <p>Cakes need 2 days' notice. Pickup at the counter.</p>
+      </div>
+    </section>
+
+    <!-- Our Story: how the bakery started, plus a short timeline -->
+    <section class="story" id="story">
+      <div class="story-intro">
+        <h2>Our Story</h2>
+        <p>Founded in 1939 by Marcelo Javier and Leticia Bonifacio at 43 Judge Jimenez St. corner K-1st St., Kamuning Bakery Cafe is one of the oldest bakeries in Quezon City. It still bakes in its original wood-fired pugon, and its flagship <strong>pan de suelo</strong> is baked right on the oven floor.</p>
+        <p>Today the caf&eacute; keeps 385 heritage recipes alive and serves breads, coffee and comfort dishes to neighbors, students and families across the city.</p>
+      </div>
+
+      <ol class="timeline">
+        <li>
+          <span class="when">1939</span>
+          <div>
+            <h3>The first bake</h3>
+            <p>Marcelo Javier and Leticia Bonifacio open the bakery on Judge Jimenez St. and fire up the pugon for the first time.</p>
+          </div>
+        </li>
+        <li>
+          <span class="when">October 2014</span>
+          <div>
+            <h3>Gawad Parangal</h3>
+            <p>The bakery is honored with the Manuel L. Quezon Gawad Parangal Award.</p>
+          </div>
+        </li>
+        <li>
+          <span class="when">Today</span>
+          <div>
+            <h3>Still baking in the pugon</h3>
+            <p>The original wood-fired oven is still in daily use, and the caf&eacute; serves from a library of 385 heritage recipes.</p>
+          </div>
+        </li>
+      </ol>
+
+      <p class="award">Manuel L. Quezon Gawad Parangal Award, October 2014</p>
+    </section>
+
+    <!-- Menu: everything we bake and cook, grouped by type -->
+    <section class="menu" id="menu">
+      <div class="menu-inner">
+        <header class="section-head">
+          <h2>Menu</h2>
+          <!-- TODO: these prices are samples. Swap in the bakery's real prices (and the matching ones in the order form) -->
+          <p>Everything on this page is baked or cooked fresh. Items marked <span class="tag">Pre-order</span> need to be ordered ahead. Prices are in Philippine pesos and may change without notice.</p>
+        </header>
+
+        <ul class="menu-photos" aria-label="Favorites from our kitchen">
+          <li><img src="images/pan-de-suelo.jpg" alt="Pan de suelo loaf" width="400" height="300" loading="lazy"><span>Pan de Suelo</span></li>
+          <li><img src="images/mocha-chiffon.jpg" alt="Mocha chiffon cake" width="400" height="300" loading="lazy"><span>Mocha Chiffon</span></li>
+          <li><img src="images/roasted-chicken.jpg" alt="Pugon-roasted chicken" width="400" height="300" loading="lazy"><span>Pugon-Roasted Chicken</span></li>
+          <li><img src="images/birthday-pancit.jpg" alt="Birthday pancit tray" width="400" height="300" loading="lazy"><span>Birthday Pancit</span></li>
+        </ul>
+
+        <div class="menu-columns">
+
+          <article class="menu-group">
+            <h3>Breads</h3>
+            <ul class="menu-list">
+              <li><span class="item"><strong>Pandesal</strong> <em>10 pieces, baked in the pugon</em></span><span class="price">&#8369;40</span></li>
+              <li><span class="item"><strong>Pan de Suelo</strong> <em>baked on the oven floor</em></span><span class="price">&#8369;65</span></li>
+              <li><span class="item"><strong>Monay</strong> <em>per piece</em></span><span class="price">&#8369;12</span></li>
+              <li><span class="item"><strong>Ensaymada</strong> <em>per piece</em></span><span class="price">&#8369;35</span></li>
+              <li><span class="item"><strong>Spanish Bread</strong> <em>per piece</em></span><span class="price">&#8369;15</span></li>
+            </ul>
+          </article>
+
+          <article class="menu-group">
+            <h3>Cakes and Pastries</h3>
+            <ul class="menu-list">
+              <li><span class="item"><strong>Mocha Chiffon Cake</strong> <em>8-inch round</em> <span class="tag">Pre-order</span></span><span class="price">&#8369;520</span></li>
+              <li><span class="item"><strong>Dedication Cake</strong> <em>8-inch, with your message</em> <span class="tag">Pre-order</span></span><span class="price">&#8369;650</span></li>
+              <li><span class="item"><strong>Mocha Chiffon Slice</strong> <em>dine in or take out</em></span><span class="price">&#8369;85</span></li>
+              <li><span class="item"><strong>Ube Cheese Pandesal</strong> <em>per piece</em></span><span class="price">&#8369;25</span></li>
+            </ul>
+          </article>
+
+          <article class="menu-group">
+            <h3>Hot Meals</h3>
+            <ul class="menu-list">
+              <li><span class="item"><strong>Pugon-Roasted Chicken</strong> <em>whole</em> <span class="tag">Pre-order</span></span><span class="price">&#8369;480</span></li>
+              <li><span class="item"><strong>Pansit Sisig</strong> <em>single serving</em></span><span class="price">&#8369;150</span></li>
+              <li><span class="item"><strong>Birthday Pancit</strong> <em>party tray, serves about 10</em> <span class="tag">Pre-order</span></span><span class="price">&#8369;900</span></li>
+            </ul>
+          </article>
+
+          <article class="menu-group">
+            <h3>Coffee and Drinks</h3>
+            <ul class="menu-list">
+              <li><span class="item"><strong>Brewed Coffee</strong> <em>hot</em></span><span class="price">&#8369;70</span></li>
+              <li><span class="item"><strong>Iced Coffee</strong></span><span class="price">&#8369;95</span></li>
+              <li><span class="item"><strong>Hot Chocolate</strong></span><span class="price">&#8369;90</span></li>
+              <li><span class="item"><strong>Bottled Water</strong></span><span class="price">&#8369;25</span></li>
+            </ul>
+          </article>
+
+          <article class="menu-group menu-group-wide">
+            <h3>Holiday Specials</h3>
+            <ul class="menu-list">
+              <li><span class="item"><strong>Christmas Fruitcake</strong> <em>loaf, available in the Christmas season</em> <span class="tag">Pre-order</span></span><span class="price">&#8369;450</span></li>
+            </ul>
+          </article>
+
+        </div>
+
+        <p class="menu-note">Please tell us about any food allergies when you order. Our kitchen handles wheat, milk, eggs and nuts every day.</p>
+        <p class="menu-cta"><a class="btn" href="#order">Order Ahead</a></p>
+      </div>
     </section>
