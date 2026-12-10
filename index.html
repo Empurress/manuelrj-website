@@ -362,3 +362,112 @@
         </div>
       </div>
     </section>
+
+    <!-- Events: what is happening at the bakery -->
+    <section class="events" id="events">
+      <header class="section-head">
+        <h2>Events</h2>
+        <p>Come celebrate bread with us.</p>
+      </header>
+
+      <ul class="event-list">
+        <li class="event">
+          <div class="event-date"><span class="month">Oct</span><span class="day">16</span></div>
+          <div>
+            <h3>World Pandesal Day</h3>
+            <p>Every year on October 16 we celebrate the pandesal, and free bread is given out to everyone who drops by while it lasts.</p>
+          </div>
+        </li>
+        <li class="event">
+          <div class="event-date event-date-tba"><span class="month">Date</span><span class="day">TBA</span></div>
+          <div>
+            <h3>Pandesal Forum</h3>
+            <p>A community talk about the history, craft and future of Philippine bread. Details and schedule will be posted here and at the counter.</p>
+          </div>
+        </li>
+      </ul>
+    </section>
+
+    <!-- Visit & Contact: address, hours, map and a message form -->
+    <section class="contact" id="contact">
+      <header class="section-head">
+        <h2>Visit &amp; Contact</h2>
+        <p>Walk in any day for fresh bread straight from the pugon, or reach us ahead of time.</p>
+      </header>
+
+      <div class="contact-layout">
+        <div class="contact-details">
+          <h3>Address</h3>
+          <address>Kamuning Bakery Cafe<br>43 Judge Jimenez St. corner K-1st St.<br>Kamuning, Quezon City</address>
+
+          <h3>Opening hours</h3>
+          <!-- TODO: same opening hours as above, confirm them with the owner -->
+          <table class="hours">
+            <caption class="visually-hidden">Opening hours</caption>
+            <tbody>
+              <tr><th scope="row">Monday to Friday</th><td>6:00 AM to 8:00 PM</td></tr>
+              <tr><th scope="row">Saturday and Sunday</th><td>6:00 AM to 8:00 PM</td></tr>
+              <tr><th scope="row">Holidays</th><td>Please call ahead</td></tr>
+            </tbody>
+          </table>
+
+          <h3>Call or write</h3>
+          <!-- TODO: put in the bakery's real phone and email once the owner confirms them -->
+          <p>Phone: (02) 0000-0000<br>Email: <a href="mailto:hello@kamuningbakery.example">hello@kamuningbakery.example</a></p>
+        </div>
+
+        <div class="contact-side">
+          <div class="map-wrap">
+            <iframe title="Map showing Kamuning Bakery Cafe in Kamuning, Quezon City" src="https://www.google.com/maps?q=Kamuning+Bakery+Cafe,+43+Judge+Jimenez+St,+Quezon+City&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+          </div>
+
+          <form class="contact-form" id="contact-form" novalidate>
+            <h3>Send us a message</h3>
+            <div class="field">
+              <label for="c-name">Your name</label>
+              <input type="text" id="c-name" autocomplete="name" required>
+              <p class="field-error" hidden></p>
+            </div>
+            <div class="field">
+              <label for="c-email">Email</label>
+              <input type="email" id="c-email" autocomplete="email" required>
+              <p class="field-error" hidden></p>
+            </div>
+            <div class="field">
+              <label for="c-message">Message</label>
+              <textarea id="c-message" rows="4" required></textarea>
+              <p class="field-error" hidden></p>
+            </div>
+            <button type="submit" class="btn">Send message</button>
+            <p class="sent" id="c-sent" role="status" hidden></p>
+          </form>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer: contact details, quick links and credits -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div>
+        <p class="footer-name">Kamuning Bakery Cafe</p>
+        <p>43 Judge Jimenez St. corner K-1st St., Kamuning, Quezon City</p>
+        <p>Email: <a href="mailto:hello@kamuningbakery.example">hello@kamuningbakery.example</a><br>Phone: (02) 0000-0000</p>
+      </div>
+      <nav aria-label="Footer menu">
+        <ul class="footer-links">
+          <li><a href="#home">Home</a></li>
+          <li><a href="#story">Our Story</a></li>
+          <li><a href="#menu">Menu</a></li>
+          <li><a href="#order">Order Ahead</a></li>
+          <li><a href="#events">Events</a></li>
+          <li><a href="#contact">Visit &amp; Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+    <p class="copyright">&copy; 2026 Kamuning Bakery Cafe. Website by Reeze Jia S. Manuel, BSIT 2C.</p>
+  </footer>
+
+</body>
+</html>
