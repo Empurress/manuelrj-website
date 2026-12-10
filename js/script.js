@@ -164,3 +164,122 @@ function updateActiveLink() {
     }
   }
 }
+
+/* ---------- 3. "Open now" / "Closed now" message ---------- */
+
+function updateShopStatus() {
+  var box = byId("shop-status");
+  if (!box) {
+    return;
+  }
+
+  // Date object (slide: The Date Object). A visitor's clock could be in any
+  // country, so we work out Manila time: UTC plus 8 hours.
+  var now = new Date();
+  var hour = (now.getUTCHours() + 8) % 24;
+
+  if (hour >= OPEN_HOUR && hour < CLOSE_HOUR) {
+    box.className = "shop-status is-open";
+    box.textContent = "Open now, closing at 8:00 PM";
+  } else {
+    box.className = "shop-status is-closed";
+    box.textContent = "Closed now, opening at 6:00 AM";
+  }
+}
+
+
+/* ---------- 4. Order form: totals and pickup date ---------- */
+
+// Finds every quantity box in the order form. Those are the inputs that
+// carry a data-price attribute. Results go into an array with push().
+function getItemInputs() {
+  var all = byId("order-form").getElementsByTagName("input");
+  var items = [];
+  for (var i = 0; i < all.length; i++) {
+    if (all[i].getAttribute("data-price") !== null) {
+      items.push(all[i]);
+    }
+  }
+  return items;
+}
+
+// Reads a quantity and cleans it up. Blank, negative or too big
+// values are fixed (slide: parseInt turns the text into a number).
+function getQuantity(input) {
+  var qty = parseInt(input.value, 10);
+  var max = parseInt(input.max, 10);
+  if (isNaN(qty) || qty < 0) {
+    qty = 0;
+  }
+  if (!isNaN(max) && qty > max) {
+    qty = max;
+  }
+  return qty;
+}
+
+// Runs whenever a quantity changes. It adds up the total and sets the
+// earliest pickup date: 2 days if there's a cake, pancit, chicken or
+// fruitcake in the order, otherwise 1 day.
+function updateOrder() {
+  var items = getItemInputs();
+  var total = 0;
+  var needsTwoDays = false;
+
+  for (var i = 0; i < items.length; i++) {
+    var qty = getQuantity(items[i]);
+    total += qty * parseInt(items[i].getAttribute("data-price"), 10);
+    if (qty > 0 && TWO_DAY_ITEMS.indexOf(items[i].id) != -1) {
+      needsTwoDays = true;
+    }
+  }
+
+  byId("order-total").textContent = peso(total);
+
+  // Once something is in the order, the "add an item" warning can go away
+  if (total > 0) {
+    byId("items-error").hidden = true;
+  }
+
+  if (needsTwoDays) {
+    waitDays = 2;
+  } else {
+    waitDays = 1;
+  }
+  var earliest = new Date();
+  earliest.setDate(earliest.getDate() + waitDays);
+  byId("pickup-date").min = isoDate(earliest);
+
+  return total;
+}
+
+
+/* ---------- 5. Form checking (same idea as checkForm in the slides) ---------- */
+
+// Shows or clears the red message under a field. Each input sits inside a
+// div.field, so parentNode gets us to its wrapper (slide: DOM tree).
+function setError(input, message) {
+  var field = input.parentNode;
+  var note = field.getElementsByTagName("p")[0];
+
+  if (message) {
+    field.className = "field invalid";
+    input.setAttribute("aria-invalid", "true");
+    note.textContent = message;
+    note.hidden = false;
+  } else {
+    field.className = "field";
+    input.removeAttribute("aria-invalid");
+    note.hidden = true;
+  }
+}
+
+// Returns true if the box has something in it, otherwise shows the message
+function checkRequired(input, message) {
+  if (input.value.replace(/\s/g, "") == "") {
+    setError(input, message);
+    return false;
+  }
+  setError(input, "");
+  return true;
+}
+
