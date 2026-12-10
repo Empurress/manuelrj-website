@@ -450,3 +450,161 @@ function submitOrder() {
   byId("r-items").innerHTML = rows;
   byId("r-total").textContent = peso(total);
 }
+
+// "Email this order" opens the customer's mail app with the order filled in.
+  // encodeURIComponent keeps spaces and line breaks safe inside the link.
+  byId("r-mail").href = "mailto:" + BAKERY_EMAIL +
+    "?subject=" + encodeURIComponent("Pre-order " + lastOrder.ref) +
+    "&body=" + encodeURIComponent(orderToText(lastOrder));
+
+  // Swap the form for the receipt and scroll back up to the Order Ahead section
+  byId("order-form").hidden = true;
+  byId("receipt").hidden = false;
+  byId("receipt").focus();
+  document.location = "#order";
+
+  // Handy while testing: open the browser console (F12) to see it (slide: Debugging)
+  console.log("New order " + lastOrder.ref + ", total " + peso(total));
+
+  // The order only lives on this page. To receive orders without email, send
+  // lastOrder to a server or form service at this point.
+  return false;
+}
+
+// Opens the receipt in a small new window, with its own print dialog (slide: Opening New Window)
+function printReceipt() {
+  var order = lastOrder;
+  var win = window.open("", "receiptWindow", "width=420,height=640,menubar=yes,scrollbars=yes,resizable=yes");
+
+  // Pop-up blockers can stop window.open, so tell the customer what happened
+  if (!win) {
+    alert("Your browser blocked the receipt window. Please allow pop-ups for this page and try again.");
+    return;
+  }
+
+  var html = "<html><head><title>Receipt " + escapeHtml(order.ref) + "</title>" +
+    "<style>body{font-family:Georgia,serif;padding:20px;color:#2B2118}" +
+    "h1{font-size:20px;color:#6B3E26;margin:0 0 4px}" +
+    "p{margin:4px 0}li{margin:4px 0}</style></head><body>" +
+    "<h1>Kamuning Bakery Cafe</h1>" +
+    "<p>43 Judge Jimenez St. corner K-1st St., Kamuning, Quezon City</p><hr>" +
+    "<p><strong>Reference no. " + escapeHtml(order.ref) + "</strong></p>" +
+    "<p>Name: " + escapeHtml(order.name) + "</p>" +
+    "<p>Mobile: " + escapeHtml(order.phone) + "</p>" +
+    "<p>Pickup: " + escapeHtml(order.pickup) + "</p><ul>";
+
+  for (var i = 0; i < order.lines.length; i++) {
+    html += "<li>" + escapeHtml(order.lines[i]) + "</li>";
+  }
+  html += "</ul><p><strong>Estimated total: " + peso(order.total) + "</strong></p>";
+  if (order.cakeMessage != "") {
+    html += "<p>Cake message: " + escapeHtml(order.cakeMessage) + "</p>";
+  }
+  html += "<p>Payment is made at pickup. We will confirm your order by phone or text.</p></body></html>";
+
+  win.document.write(html);
+  win.document.close();
+  win.print();
+}
+
+// "Make another order": clears the form and brings it back
+function startNewOrder() {
+  if (!confirm("Start a new order? This receipt will be cleared.")) {
+    return;
+  }
+
+  byId("order-form").reset();
+
+  // Wipe the red error states left over from last time
+  var fields = byId("order-form").getElementsByTagName("div");
+  for (var i = 0; i < fields.length; i++) {
+    if (fields[i].className == "field invalid") {
+      fields[i].className = "field";
+    }
+  }
+  var notes = byId("order-form").getElementsByTagName("p");
+  for (var j = 0; j < notes.length; j++) {
+    if (notes[j].className == "field-error") {
+      notes[j].hidden = true;
+    }
+  }
+
+  updateOrder();
+  byId("receipt").hidden = true;
+  byId("order-form").hidden = false;
+  document.location = "#order";
+}
+
+
+/* ---------- 7. Contact form ---------- */
+
+// Same checking idea as the order form, then it opens the visitor's
+// email app with the message ready to send (slide: document.location)
+function submitContact() {
+  var valid = true;
+  var name = byId("c-name");
+  var email = byId("c-email");
+  var message = byId("c-message");
+
+  if (!checkRequired(name, "Enter your name.")) {
+    valid = false;
+  }
+
+  if (email.value.replace(/\s/g, "") == "") {
+    setError(email, "Enter your email so we can reply.");
+    valid = false;
+  } else if (!looksLikeEmail(email.value.replace(/\s/g, ""))) {
+    setError(email, "Enter a valid email address.");
+    valid = false;
+  } else {
+    setError(email, "");
+  }
+
+  if (!checkRequired(message, "Write your message.")) {
+    valid = false;
+  }
+
+  if (!valid) {
+    return false;
+  }
+
+  var body = "From: " + name.value + " (" + email.value + ")\n\n" + message.value;
+  byId("c-sent").textContent = "Your email app should open with the message ready to send.";
+  byId("c-sent").hidden = false;
+  document.location = "mailto:" + BAKERY_EMAIL +
+    "?subject=" + encodeURIComponent("Website message from " + name.value) +
+    "&body=" + encodeURIComponent(body);
+
+  return false;
+}
+
+
+/* ---------- Start everything once the page has loaded (slide: onload event) ---------- */
+
+window.onload = function () {
+  setupMenuButton();
+
+  // Keep the menu highlight right while scrolling or resizing (slide: onscroll)
+  updateActiveLink();
+  window.onscroll = updateActiveLink;
+  window.onresize = updateActiveLink;
+
+  // Show open/closed now, then check again every minute (slide: setInterval).
+  // Passing the function itself works the same as the string version in the slides.
+  updateShopStatus();
+  setInterval(updateShopStatus, 60000);
+
+  // Recalculate the total as soon as a quantity changes or a key is released
+  // (slide: onchange for input fields, onkeyup for key events)
+  var items = getItemInputs();
+  for (var i = 0; i < items.length; i++) {
+    items[i].onchange = updateOrder;
+    items[i].onkeyup = updateOrder;
+  }
+  updateOrder();
+
+  byId("order-form").onsubmit = submitOrder;
+  byId("contact-form").onsubmit = submitContact;
+  byId("r-print").onclick = printReceipt;
+  byId("r-new").onclick = startNewOrder;
+};
