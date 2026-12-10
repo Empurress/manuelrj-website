@@ -469,7 +469,7 @@ function submitOrder() {
   // The order only lives on this page. To receive orders without email, send
   // lastOrder to a server or form service at this point.
   return false;
-}
+
 
 // Opens the receipt in a small new window, with its own print dialog (slide: Opening New Window)
 function printReceipt() {
