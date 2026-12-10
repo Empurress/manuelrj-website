@@ -17,3 +17,48 @@
   <script src="js/main.js" defer></script>
 </head>
 <body>
+
+    <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- Top of the page: logo, bakery name and the menu. Each link jumps to its section below -->
+  <header class="site-header" id="top">
+    <div class="header-inner">
+      <a class="brand" href="#home">
+        <img src="images/logo.svg" alt="Kamuning Bakery Cafe logo, a loaf of bread with the text Est. 1939" width="52" height="52">
+        <span class="brand-name">Kamuning Bakery Cafe</span>
+      </a>
+
+      <button class="nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+
+      <nav id="site-nav" class="site-nav" aria-label="Main menu">
+        <ul class="nav-list">
+          <li><a href="#home">Home</a></li>
+          <li><a href="#story">Our Story</a></li>
+          <li><a href="#menu">Menu</a></li>
+          <li><a href="#order">Order Ahead</a></li>
+          <li><a href="#events">Events</a></li>
+          <li><a href="#contact">Visit &amp; Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+    <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
+  </header>
+
+  <main id="main">
+
+    <!-- Home: the first thing visitors see, with the headline and the Order Ahead button -->
+    <section class="hero" id="home">
+      <div class="hero-text">
+        <p class="badge">Est. 1939, Quezon City</p>
+        <h1>Baked in the same pugon since 1939</h1>
+        <p class="tagline">Fresh pandesal and pan de suelo, made the traditional way with no additives. Pre-order your cakes, pancit and holiday treats today.</p>
+        <div class="hero-actions">
+          <a class="btn" href="#order">Order Ahead</a>
+          <a class="btn-text" href="#menu">See the menu</a>
+        </div>
+      </div>
+      <figure class="hero-figure">
+        <img class="hero-img" src="images/pugon-bread.jpg" alt="Fresh loaves of pan de suelo baking on the floor of a wood-fired pugon oven" width="800" height="450">
+        <figcaption>Pan de suelo is baked right on the oven floor.</figcaption>
+      </figure>
+    </section>
