@@ -187,3 +187,178 @@
         <p class="menu-cta"><a class="btn" href="#order">Order Ahead</a></p>
       </div>
     </section>
+
+    <!-- Order Ahead: the rules on the left, the order form on the right. js/main.js handles the form -->
+    <section class="order" id="order">
+      <header class="section-head">
+        <h2>Order Ahead</h2>
+        <p>Reserve dedication cakes, birthday pancit and holiday food for pickup with one simple form. We will confirm your order by phone or text.</p>
+      </header>
+
+      <div class="order-layout">
+
+        <aside class="order-info">
+          <h3>How it works</h3>
+          <ol class="steps">
+            <li>Choose what you want and how many.</li>
+            <li>Pick your pickup date and time.</li>
+            <li>Send the form. You will get an order reference number.</li>
+            <li>We confirm by phone or text within the day.</li>
+            <li>Pay and pick up at the counter.</li>
+          </ol>
+
+          <h3>Order details</h3>
+          <!-- TODO: these policies are samples too. Check them with the owner before going live -->
+          <dl class="policy">
+            <dt>Pickup only</dt>
+            <dd>Orders are picked up at 43 Judge Jimenez St. corner K-1st St. We do not deliver.</dd>
+            <dt>Lead time</dt>
+            <dd>Cakes, pancit trays, whole chicken and fruitcake need at least 2 days. Bread can be ordered 1 day ahead.</dd>
+            <dt>Payment</dt>
+            <dd>Pay in full when you pick up. Cash is accepted at the counter.</dd>
+            <dt>Changes and cancellations</dt>
+            <dd>Call us at least 24 hours before pickup to change or cancel an order.</dd>
+            <dt>Pickup hours</dt>
+            <dd>6:00 AM to 7:30 PM daily.</dd>
+          </dl>
+        </aside>
+
+        <div class="order-form-wrap">
+          <form class="order-form" id="order-form" novalidate>
+
+            <fieldset>
+              <legend>1. What would you like?</legend>
+              <p class="hint">Enter a quantity for each item you want. The total updates as you go.</p>
+
+              <ul class="order-items">
+                <li>
+                  <img class="item-thumb" src="images/pandesal.jpg" alt="Pandesal rolls" width="72" height="54" loading="lazy">
+                  <label for="q-pandesal"><strong>Pandesal</strong> <span>10 pieces</span></label>
+                  <span class="unit">&#8369;40</span>
+                  <input type="number" id="q-pandesal" name="Pandesal (10 pcs)" data-price="40" min="0" max="50" value="0" inputmode="numeric">
+                </li>
+                <li>
+                  <img class="item-thumb" src="images/pan-de-suelo.jpg" alt="Pan de suelo loaf" width="72" height="54" loading="lazy">
+                  <label for="q-suelo"><strong>Pan de Suelo</strong> <span>per loaf</span></label>
+                  <span class="unit">&#8369;65</span>
+                  <input type="number" id="q-suelo" name="Pan de Suelo (loaf)" data-price="65" min="0" max="50" value="0" inputmode="numeric">
+                </li>
+                <li>
+                  <img class="item-thumb" src="images/mocha-chiffon.jpg" alt="Mocha chiffon cake" width="72" height="54" loading="lazy">
+                  <label for="q-mocha"><strong>Mocha Chiffon Cake</strong> <span>8-inch</span></label>
+                  <span class="unit">&#8369;520</span>
+                  <input type="number" id="q-mocha" name="Mocha Chiffon Cake (8 in)" data-price="520" min="0" max="10" value="0" inputmode="numeric">
+                </li>
+                <li>
+                  <img class="item-thumb" src="images/dedication-cake.jpg" alt="Dedication cake" width="72" height="54" loading="lazy">
+                  <label for="q-dedication"><strong>Dedication Cake</strong> <span>8-inch</span></label>
+                  <span class="unit">&#8369;650</span>
+                  <input type="number" id="q-dedication" name="Dedication Cake (8 in)" data-price="650" min="0" max="10" value="0" inputmode="numeric">
+                </li>
+                <li>
+                  <img class="item-thumb" src="images/roasted-chicken.jpg" alt="Pugon-roasted chicken" width="72" height="54" loading="lazy">
+                  <label for="q-chicken"><strong>Pugon-Roasted Chicken</strong> <span>whole</span></label>
+                  <span class="unit">&#8369;480</span>
+                  <input type="number" id="q-chicken" name="Pugon-Roasted Chicken (whole)" data-price="480" min="0" max="10" value="0" inputmode="numeric">
+                </li>
+                <li>
+                  <img class="item-thumb" src="images/birthday-pancit.jpg" alt="Birthday pancit tray" width="72" height="54" loading="lazy">
+                  <label for="q-pancit"><strong>Birthday Pancit</strong> <span>tray, serves about 10</span></label>
+                  <span class="unit">&#8369;900</span>
+                  <input type="number" id="q-pancit" name="Birthday Pancit (tray)" data-price="900" min="0" max="10" value="0" inputmode="numeric">
+                </li>
+                <li>
+                  <img class="item-thumb" src="images/christmas-fruitcake.jpg" alt="Christmas fruitcake" width="72" height="54" loading="lazy">
+                  <label for="q-fruitcake"><strong>Christmas Fruitcake</strong> <span>loaf</span></label>
+                  <span class="unit">&#8369;450</span>
+                  <input type="number" id="q-fruitcake" name="Christmas Fruitcake (loaf)" data-price="450" min="0" max="10" value="0" inputmode="numeric">
+                </li>
+              </ul>
+
+              <p class="total-row">Estimated total <strong id="order-total">&#8369;0</strong></p>
+              <p class="field-error" id="items-error" role="alert" hidden>Please add at least one item to your order.</p>
+
+              <div class="field">
+                <label for="dedication-text">Cake message <span class="optional">(for dedication cakes)</span></label>
+                <input type="text" id="dedication-text" name="Cake message" maxlength="60" placeholder="Example: Happy 60th Birthday, Lola Remy">
+              </div>
+            </fieldset>
+
+            <fieldset>
+              <legend>2. When will you pick up?</legend>
+              <div class="field-row">
+                <div class="field">
+                  <label for="pickup-date">Pickup date</label>
+                  <input type="date" id="pickup-date" name="Pickup date" required>
+                  <p class="field-error" hidden></p>
+                </div>
+                <div class="field">
+                  <label for="pickup-time">Pickup time</label>
+                  <select id="pickup-time" name="Pickup time" required>
+                    <option value="">Choose a time</option>
+                    <option>6:00 AM</option>
+                    <option>8:00 AM</option>
+                    <option>10:00 AM</option>
+                    <option>12:00 NN</option>
+                    <option>2:00 PM</option>
+                    <option>4:00 PM</option>
+                    <option>6:00 PM</option>
+                    <option>7:00 PM</option>
+                  </select>
+                  <p class="field-error" hidden></p>
+                </div>
+              </div>
+            </fieldset>
+
+            <fieldset>
+              <legend>3. Who is picking up?</legend>
+              <div class="field">
+                <label for="cust-name">Full name</label>
+                <input type="text" id="cust-name" name="Name" autocomplete="name" required>
+                <p class="field-error" hidden></p>
+              </div>
+              <div class="field-row">
+                <div class="field">
+                  <label for="cust-phone">Mobile number</label>
+                  <input type="tel" id="cust-phone" name="Mobile" autocomplete="tel" inputmode="tel" placeholder="09XX XXX XXXX" required>
+                  <p class="field-error" hidden></p>
+                </div>
+                <div class="field">
+                  <label for="cust-email">Email <span class="optional">(optional)</span></label>
+                  <input type="email" id="cust-email" name="Email" autocomplete="email">
+                  <p class="field-error" hidden></p>
+                </div>
+              </div>
+              <div class="field">
+                <label for="cust-notes">Notes or allergies <span class="optional">(optional)</span></label>
+                <textarea id="cust-notes" name="Notes" rows="3" maxlength="300"></textarea>
+              </div>
+            </fieldset>
+
+            <div class="form-actions">
+              <button type="submit" class="btn">Send my order</button>
+              <p class="hint">This is a request. Your order is final once we confirm it with you.</p>
+            </div>
+          </form>
+
+          <!-- This receipt stays hidden until the customer sends the form -->
+          <div class="receipt" id="receipt" tabindex="-1" hidden>
+            <h3>Order received</h3>
+            <p>Thank you, <span id="r-name"></span>. Keep your reference number and show it at the counter when you pick up.</p>
+            <p class="ref">Reference no. <strong id="r-ref"></strong></p>
+            <dl class="receipt-meta">
+              <dt>Pickup</dt><dd id="r-pickup"></dd>
+              <dt>Contact</dt><dd id="r-contact"></dd>
+            </dl>
+            <ul class="receipt-items" id="r-items"></ul>
+            <p class="total-row">Estimated total <strong id="r-total"></strong></p>
+            <p class="hint">We will confirm by phone or text. Payment is made at pickup.</p>
+            <div class="receipt-actions">
+              <a class="btn" id="r-mail" href="#">Email this order to the bakery</a>
+              <button type="button" class="btn-text" id="r-print">Open printable receipt</button>
+              <button type="button" class="btn-text" id="r-new">Make another order</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
