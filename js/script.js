@@ -87,7 +87,7 @@ function escapeHtml(text) {
 }
 
 
-/* ---------- 1. Phone menu button ---------- */
+/* ---------- 1. Phone menu button ----------- */
 
 function closeMenu() {
   byId("site-nav").className = "site-nav";
