@@ -283,3 +283,170 @@ function checkRequired(input, message) {
   return true;
 }
 
+// A simple email test: needs an @ with something before it, and a dot after it
+function looksLikeEmail(text) {
+  var at = text.indexOf("@");
+  var dot = text.lastIndexOf(".");
+  return at > 0 && dot > at + 1 && dot < text.length - 1 && text.indexOf(" ") == -1;
+}
+
+// Checks the whole order form. Returns true only when everything is fine,
+// just like checkForm() in the slides.
+function checkOrderForm() {
+  var valid = true;
+  var firstBad = null;
+
+  // Remembers the first problem so we can jump the cursor there
+  function flag(input) {
+    valid = false;
+    if (firstBad === null) {
+      firstBad = input;
+    }
+  }
+
+  var items = getItemInputs();
+  if (updateOrder() === 0) {
+    byId("items-error").hidden = false;
+    flag(items[0]);
+  }
+
+  var date = byId("pickup-date");
+  if (date.value == "") {
+    setError(date, "Choose a pickup date.");
+    flag(date);
+  } else if (date.value < date.min) {
+    // Date text like 2026-12-11 sorts correctly, so < works for comparing
+    if (waitDays == 2) {
+      setError(date, "Cakes, pancit, chicken and fruitcake need at least 2 days' notice. Please choose a later date.");
+    } else {
+      setError(date, "Please choose tomorrow or a later date.");
+    }
+    flag(date);
+  } else {
+    setError(date, "");
+  }
+
+  var time = byId("pickup-time");
+  if (!checkRequired(time, "Choose a pickup time.")) {
+    flag(time);
+  }
+
+  var name = byId("cust-name");
+  if (!checkRequired(name, "Enter the name of the person picking up.")) {
+    flag(name);
+  }
+
+  // Philippine mobile numbers: 09XXXXXXXXX or +639XXXXXXXXX once spaces and dashes are removed
+  var phone = byId("cust-phone");
+  var digits = phone.value.replace(/\D/g, "");
+  if (digits == "") {
+    setError(phone, "Enter a mobile number so we can confirm your order.");
+    flag(phone);
+  } else if (!((digits.length == 11 && digits.substring(0, 2) == "09") ||
+               (digits.length == 12 && digits.substring(0, 3) == "639"))) {
+    setError(phone, "Enter a valid mobile number, for example 0917 123 4567.");
+    flag(phone);
+  } else {
+    setError(phone, "");
+  }
+
+  // Email is optional, but if it's filled in it has to look right
+  var email = byId("cust-email");
+  if (email.value != "" && !looksLikeEmail(email.value.replace(/\s/g, ""))) {
+    setError(email, "Enter a valid email address or leave this blank.");
+    flag(email);
+  } else {
+    setError(email, "");
+  }
+
+  if (firstBad !== null) {
+    firstBad.focus();
+  }
+  return valid;
+}
+
+
+/* ---------- 6. Sending the order and showing the receipt ---------- */
+
+// Reference number like KB-261209-4821: today's date plus a random 4-digit number
+// (slide: The Math Object)
+function makeReference() {
+  var now = new Date();
+  var stamp = ("" + now.getFullYear()).substring(2) + pad(now.getMonth() + 1) + pad(now.getDate());
+  var random = Math.floor(1000 + Math.random() * 9000);
+  return "KB-" + stamp + "-" + random;
+}
+
+// Turns the saved order into plain text, used for the email body
+function orderToText(order) {
+  var text = "Order reference: " + order.ref + "\n" +
+             "Name: " + order.name + "\n" +
+             "Mobile: " + order.phone + "\n";
+  if (order.email != "") {
+    text += "Email: " + order.email + "\n";
+  }
+  text += "Pickup: " + order.pickup + "\n\nItems:\n" + order.lines.join("\n") +
+          "\n\nEstimated total: " + peso(order.total) + "\n";
+  if (order.cakeMessage != "") {
+    text += "Cake message: " + order.cakeMessage + "\n";
+  }
+  if (order.notes != "") {
+    text += "Notes: " + order.notes + "\n";
+  }
+  return text;
+}
+
+// Runs when the customer presses "Send my order" (the slides' onsubmit idea).
+// Returning false keeps the page from reloading.
+function submitOrder() {
+  if (!checkOrderForm()) {
+    return false;
+  }
+
+  var items = getItemInputs();
+  var lines = [];
+  var rows = "";
+  var total = 0;
+
+  // Go through every item, keep the ones with a quantity, and build
+  // the receipt rows. push() adds each line to the array.
+  for (var i = 0; i < items.length; i++) {
+    var qty = getQuantity(items[i]);
+    if (qty > 0) {
+      var subtotal = qty * parseInt(items[i].getAttribute("data-price"), 10);
+      total += subtotal;
+      lines.push(qty + " x " + items[i].name + " - " + peso(subtotal));
+      // The item names come from our own HTML, so innerHTML is safe here
+      rows += "<li><span>" + qty + " x " + items[i].name + "</span><span>" + peso(subtotal) + "</span></li>";
+    }
+  }
+
+  var pickup = prettyDate(byId("pickup-date").value) + ", " + byId("pickup-time").value;
+
+  // Confirmation box (slide: Standard Popup Boxes). Cancel means nothing is sent.
+  if (!confirm("Send your order?\n\nPickup: " + pickup + "\nEstimated total: " + peso(total))) {
+    return false;
+  }
+
+  // Save everything in the hash table for the email and print buttons
+  lastOrder = {
+    ref: makeReference(),
+    name: byId("cust-name").value.replace(/^\s+|\s+$/g, ""),
+    phone: byId("cust-phone").value.replace(/^\s+|\s+$/g, ""),
+    email: byId("cust-email").value.replace(/^\s+|\s+$/g, ""),
+    pickup: pickup,
+    lines: lines,
+    total: total,
+    cakeMessage: byId("dedication-text").value.replace(/^\s+|\s+$/g, ""),
+    notes: byId("cust-notes").value.replace(/^\s+|\s+$/g, "")
+  };
+
+  // Fill in the receipt. Anything the customer typed goes in with textContent,
+  // never innerHTML, so it can't turn into code.
+  byId("r-name").textContent = lastOrder.name;
+  byId("r-ref").textContent = lastOrder.ref;
+  byId("r-pickup").textContent = pickup;
+  byId("r-contact").textContent = lastOrder.phone + (lastOrder.email != "" ? " / " + lastOrder.email : "");
+  byId("r-items").innerHTML = rows;
+  byId("r-total").textContent = peso(total);
+}
